@@ -1,0 +1,17 @@
+:root {
+  --bg: #f5f1ea;
+  --surface: #ffffff;
+  --ink: #1f1e1c;
+  --muted: #666057;
+  --accent: #a63a2b;
+  --slate: #2e4b61;
+  --rule: rgba(31,30,28,0.14);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; }
+button, input, select, textarea { font-family: inherit; }
+.btn { background: var(--ink); color: #fff; border: none; padding: 0.55rem 1rem; cursor: pointer; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px; }
+.btn:hover { background: var(--accent); }
+.btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+.btn--ghost:hover { background: var(--ink); color: #fff; }
+.btn--accent { background: var(--accent); }
