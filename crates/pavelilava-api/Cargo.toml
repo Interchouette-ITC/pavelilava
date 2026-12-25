@@ -1,0 +1,33 @@
+[package]
+name = "pavelilava-api"
+description = "HTTP API for the Pavel Ilava artist site powered by Serenade and Actix"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+actix-files = "0.6"
+actix-multipart = "0.7"
+actix-web = "4"
+chrono = { workspace = true }
+futures-util = "0.3"
+pavelilava-domain = { workspace = true }
+pavelilava-persist = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serenade-http = { workspace = true }
+serenade-http-actix = { workspace = true }
+serenade-mailer = { workspace = true }
+serenade-rate-limiter = { workspace = true }
+serenade-security = { workspace = true }
+serenade-session = { workspace = true }
+serenade-translation = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }

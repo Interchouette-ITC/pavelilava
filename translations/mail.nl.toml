@@ -1,0 +1,6 @@
+inquiry_subject = "Nieuwe aanvraag [{ref}] — {name} ({city}, {country})"
+inquiry_heading = "Nieuwe opdracht- of werkaanvraag"
+inquiry_footer = "Ingediend via pavelilava.devs.surf — opdrachten beheerd door Interchouette."
+inquiry_received = "Uw aanvraag is geregistreerd. Referentie: {ref}"
+rate_limited = "Er zijn recent te veel aanvragen verzonden. Probeer het later opnieuw."
+invalid_email = "Vul een geldig e-mailadres in."

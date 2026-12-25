@@ -1,0 +1,188 @@
+{
+  "artist-portrait": {
+    "width": 1140,
+    "height": 1520,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "cavalry-horizon": {
+    "width": 2642,
+    "height": 1927,
+    "maxWidth": 1920,
+    "orientation": "landscape"
+  },
+  "fresco-madonna-ochre": {
+    "width": 3261,
+    "height": 1797,
+    "maxWidth": 1920,
+    "orientation": "landscape"
+  },
+  "fresco-madonna-crimson": {
+    "width": 921,
+    "height": 519,
+    "maxWidth": 480,
+    "orientation": "landscape"
+  },
+  "niche-portrait-plaster": {
+    "width": 1797,
+    "height": 3195,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "icon-mural-scaffold": {
+    "width": 1797,
+    "height": 3195,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "artist-at-wall": {
+    "width": 1797,
+    "height": 3195,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "box-two-figures": {
+    "width": 1997,
+    "height": 1104,
+    "maxWidth": 1080,
+    "orientation": "landscape"
+  },
+  "box-vermilion-aperture": {
+    "width": 2529,
+    "height": 1535,
+    "maxWidth": 1080,
+    "orientation": "landscape"
+  },
+  "panel-kant": {
+    "width": 1723,
+    "height": 3195,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "panel-osb-portrait": {
+    "width": 1835,
+    "height": 3261,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "panel-pipe-study": {
+    "width": 1759,
+    "height": 3195,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "panel-verdigris": {
+    "width": 1723,
+    "height": 3129,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "panel-ochre-cobalt": {
+    "width": 1797,
+    "height": 3195,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "floral-crown-portrait": {
+    "width": 2229,
+    "height": 3963,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "teal-ground-portrait": {
+    "width": 2449,
+    "height": 3226,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "still-life-cobalt": {
+    "width": 1557,
+    "height": 1475,
+    "maxWidth": 1080,
+    "orientation": "landscape"
+  },
+  "studio-corner-canvas": {
+    "width": 1967,
+    "height": 1413,
+    "maxWidth": 1080,
+    "orientation": "landscape"
+  },
+  "study-olive-ochre": {
+    "width": 1797,
+    "height": 3061,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-golden-wash": {
+    "width": 1797,
+    "height": 3061,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-slate-gaze": {
+    "width": 1797,
+    "height": 3061,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-amber-head": {
+    "width": 1797,
+    "height": 3061,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-rose-chalk": {
+    "width": 1797,
+    "height": 3061,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-moss-umber": {
+    "width": 1797,
+    "height": 3061,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-silver-portrait": {
+    "width": 1723,
+    "height": 2430,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-saffron-violet": {
+    "width": 1759,
+    "height": 3195,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "study-le-loup": {
+    "width": 1759,
+    "height": 3061,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "atelier-table-sunlight": {
+    "width": 1600,
+    "height": 1200,
+    "maxWidth": 1080,
+    "orientation": "landscape"
+  },
+  "atelier-joinery-detail": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "atelier-table-window": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "atelier-easel": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 480,
+    "orientation": "portrait"
+  }
+}
