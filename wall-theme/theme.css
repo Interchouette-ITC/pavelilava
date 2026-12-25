@@ -40,7 +40,7 @@ body.myfeed::after {
 }
 
 .myfeed-shell {
-  max-width: 780px !important;
+  max-width: 920px !important;
   margin: 0 auto !important;
   padding: 0 clamp(1rem, 3.5vw, 2rem) 3rem !important;
   background: transparent !important;
@@ -58,10 +58,18 @@ body.myfeed::after {
 .myfeed-shell > header {
   background: var(--paper);
   margin: 0 calc(clamp(1rem, 3.5vw, 2rem) * -1) 2.25rem;
-  padding: 1.5rem clamp(1rem, 3.5vw, 2rem) 1.25rem !important;
+  padding: 1.5rem clamp(1rem, 3.5vw, 2rem) 1.15rem !important;
   border-bottom: 1px solid var(--rule) !important;
-  align-items: center !important;
-  gap: 1rem 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.9rem !important;
+}
+
+.myfeed-public-header > .me-auto,
+.myfeed-shell > header > .me-auto {
+  margin-right: 0 !important;
+  width: 100%;
 }
 
 .myfeed-brand {
@@ -72,7 +80,8 @@ body.myfeed::after {
   text-transform: uppercase !important;
   color: var(--ink) !important;
   margin: 0 !important;
-  line-height: 1.1 !important;
+  line-height: 1.15 !important;
+  word-break: normal !important;
 }
 
 .myfeed-brand-link {
@@ -94,8 +103,13 @@ body.myfeed::after {
 }
 
 .myfeed-nav {
-  padding-top: 0 !important;
-  gap: 0.75rem 1.1rem !important;
+  padding-top: 0.75rem !important;
+  border-top: 1px solid var(--rule);
+  width: 100%;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.65rem 1.15rem !important;
 }
 
 .myfeed-nav .myfeed-extra-link,
@@ -309,5 +323,29 @@ body.myfeed::after {
   .myfeed-nav {
     width: 100%;
     justify-content: flex-start;
+  }
+}
+
+/* Temporary display fix until Serenade PR #397 adds lang_nl / lang_ru keys to EN/FR catalogs */
+.myfeed-nav .btn-group a[href$="/locale/nl"],
+.myfeed-nav .btn-group a[href$="/locale/ru"] {
+  font-size: 0 !important;
+}
+.myfeed-nav .btn-group a[href$="/locale/nl"]::after {
+  content: "NL";
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+.myfeed-nav .btn-group a[href$="/locale/ru"]::after {
+  content: "RU";
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+.myfeed-nav > .btn-group {
+  margin-left: auto;
+}
+@media (max-width: 640px) {
+  .myfeed-nav > .btn-group {
+    margin-left: 0;
   }
 }
