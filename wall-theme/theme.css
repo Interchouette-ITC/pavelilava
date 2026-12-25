@@ -1,0 +1,313 @@
+@import url('/fonts/fonts.css');
+
+:root {
+  --chalk: #f5f1ea;
+  --paper: #faf8f4;
+  --stone: #ebe4d8;
+  --charcoal: #161513;
+  --ink: #1f1e1c;
+  --muted: #666057;
+  --terracotta: #a63a2b;
+  --terracotta-dark: #882d21;
+  --slate: #2e4b61;
+  --rule: rgba(31, 30, 28, 0.14);
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius: 2px;
+  --bs-body-bg: var(--chalk);
+  --bs-body-color: var(--ink);
+  --bs-border-color: var(--rule);
+  --bs-link-color: var(--slate);
+  --bs-link-hover-color: var(--terracotta);
+  --bs-primary: var(--terracotta);
+  --bs-primary-rgb: 166, 58, 43;
+}
+
+html, body.myfeed {
+  background: var(--chalk) !important;
+  color: var(--ink) !important;
+  font-family: var(--sans) !important;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.myfeed::before,
+body.myfeed::after {
+  display: none !important;
+  content: none !important;
+}
+
+.myfeed-shell {
+  max-width: 780px !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(1rem, 3.5vw, 2rem) 3rem !important;
+  background: transparent !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.myfeed-shell > main {
+  flex: 1 0 auto;
+}
+
+/* Header styled to match the main Pavel Ilava gallery */
+.myfeed-public-header,
+.myfeed-shell > header {
+  background: var(--paper);
+  margin: 0 calc(clamp(1rem, 3.5vw, 2rem) * -1) 2.25rem;
+  padding: 1.5rem clamp(1rem, 3.5vw, 2rem) 1.25rem !important;
+  border-bottom: 1px solid var(--rule) !important;
+  align-items: center !important;
+  gap: 1rem 1.5rem !important;
+}
+
+.myfeed-brand {
+  font-family: var(--serif) !important;
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--ink) !important;
+  margin: 0 !important;
+  line-height: 1.1 !important;
+}
+
+.myfeed-brand-link {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+
+.myfeed-brand-link:hover {
+  color: var(--terracotta) !important;
+}
+
+.myfeed-tag {
+  font-family: var(--sans) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  margin: 0.3rem 0 0 !important;
+}
+
+.myfeed-nav {
+  padding-top: 0 !important;
+  gap: 0.75rem 1.1rem !important;
+}
+
+.myfeed-nav .myfeed-extra-link,
+.myfeed-nav > a.link-secondary {
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  text-decoration: none !important;
+}
+
+.myfeed-nav .myfeed-extra-link:hover,
+.myfeed-nav > a.link-secondary:hover {
+  color: var(--terracotta) !important;
+}
+
+/* Locale pills */
+.myfeed-nav .btn-group {
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+
+.myfeed-nav .btn-group .btn {
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 0.66rem !important;
+  letter-spacing: 0.1em !important;
+  padding: 0.25rem 0.55rem !important;
+  font-weight: 500 !important;
+}
+
+.myfeed-nav .btn-group .btn-primary {
+  background: var(--ink) !important;
+  color: var(--chalk) !important;
+}
+
+.myfeed-nav .btn-group .btn-outline-secondary {
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+
+.myfeed-nav .btn-group .btn-outline-secondary:hover {
+  background: var(--stone) !important;
+  color: var(--ink) !important;
+}
+
+/* Editorial Cards */
+.post-card,
+.myfeed .card {
+  background: var(--paper) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+.post-card .card-body {
+  padding: clamp(1.25rem, 3vw, 1.85rem) !important;
+}
+
+.post-body {
+  font-family: var(--sans) !important;
+  font-size: 0.98rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.post-body h1,
+.post-body h2,
+.post-body h3 {
+  font-family: var(--serif) !important;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.post-body a,
+.text-secondary a {
+  color: var(--slate) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-body a:hover,
+.text-secondary a:hover {
+  color: var(--terracotta) !important;
+}
+
+/* Tall vertical artwork framing */
+.feed-image {
+  background: var(--stone);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  margin: 1rem 0 !important;
+  text-align: center;
+}
+
+.feed-image img {
+  max-height: 75vh !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  border-radius: var(--radius) !important;
+  display: block;
+}
+
+/* Lightbox modal */
+.image-modal-content {
+  background: rgba(22, 21, 19, 0.96) !important;
+  border: 1px solid rgba(245, 241, 234, 0.16) !important;
+  border-radius: var(--radius) !important;
+}
+
+.image-modal-content .btn-close {
+  filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+/* Buttons & inputs */
+.btn-primary {
+  background-color: var(--terracotta) !important;
+  border-color: var(--terracotta) !important;
+  color: #fff !important;
+  border-radius: var(--radius) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: var(--terracotta-dark) !important;
+  border-color: var(--terracotta-dark) !important;
+}
+
+.btn-outline-primary {
+  color: var(--ink) !important;
+  border-color: var(--ink) !important;
+  border-radius: var(--radius) !important;
+}
+
+.btn-outline-primary:hover {
+  background: var(--ink) !important;
+  color: var(--chalk) !important;
+}
+
+.btn-outline-secondary {
+  border-color: var(--rule) !important;
+  color: var(--muted) !important;
+  border-radius: var(--radius) !important;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--stone) !important;
+  color: var(--ink) !important;
+}
+
+.form-control,
+.form-select {
+  background-color: #fff !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius) !important;
+  color: var(--ink) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--slate) !important;
+  box-shadow: 0 0 0 2px rgba(46, 75, 97, 0.14) !important;
+}
+
+.badge.text-bg-light {
+  background: var(--chalk) !important;
+  color: var(--muted) !important;
+  border-color: var(--rule) !important;
+  border-radius: 999px !important;
+  font-weight: 500;
+}
+
+/* Footer matching main gallery */
+.myfeed-shell > footer {
+  background: var(--charcoal);
+  color: rgba(245, 241, 234, 0.78) !important;
+  margin: 3rem calc(clamp(1rem, 3.5vw, 2rem) * -1) -3rem;
+  padding: 1.5rem clamp(1rem, 3.5vw, 2rem) !important;
+  border-top: 1px solid rgba(245, 241, 234, 0.12) !important;
+}
+
+.myfeed-shell > footer p,
+.myfeed-shell > footer a {
+  color: rgba(245, 241, 234, 0.78) !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.myfeed-shell > footer a:hover {
+  color: var(--chalk) !important;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .myfeed-public-header,
+  .myfeed-shell > header {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+  .myfeed-nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
