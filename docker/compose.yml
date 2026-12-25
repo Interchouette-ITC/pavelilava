@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pavelilava}
+      POSTGRES_USER: ${POSTGRES_USER:-pavelilava}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pavelilava_local_dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pavelilava} -d ${POSTGRES_DB:-pavelilava}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-pavelilava}:${POSTGRES_PASSWORD:-pavelilava_local_dev}@db:5432/${POSTGRES_DB:-pavelilava}
+      RUN_SEED: ${RUN_SEED:-1}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      MAIL_TRANSPORT: ${MAIL_TRANSPORT:-file}
+      MAIL_FROM: ${MAIL_FROM:-noreply@pavelilava.local}
+      CONTACT_TO_EMAIL: ${CONTACT_TO_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CSRF_SECRET: ${CSRF_SECRET:-dev-only-change-in-production}
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8090}
+    ports:
+      - "${APP_BIND_HOST:-127.0.0.1}:${APP_PORT:-8090}:8080"
+    volumes:
+      - uploads:/app/uploads
+      - mailout:/app/mail-outbox
+
+volumes:
+  pgdata:
+  uploads:
+  mailout:
