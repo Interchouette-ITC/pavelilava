@@ -1,0 +1,17 @@
+# Nested Cursor product config
+.cursor/
+
+# Local GitHub credentials
+.github_credentials
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
