@@ -1,0 +1,6 @@
+inquiry_subject = "Nouvelle demande [{ref}] — {name} ({city}, {country})"
+inquiry_heading = "Nouvelle demande de commande ou d'œuvre"
+inquiry_footer = "Envoyé via pavelilava.devs.surf — commandes gérées par Interchouette."
+inquiry_received = "Votre demande a bien été enregistrée. Référence : {ref}"
+rate_limited = "Trop de demandes envoyées récemment. Veuillez réessayer plus tard."
+invalid_email = "Veuillez saisir une adresse e-mail valide."
