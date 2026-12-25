@@ -326,20 +326,9 @@ body.myfeed::after {
   }
 }
 
-/* Temporary display fix until Serenade PR #397 adds lang_nl / lang_ru keys to EN/FR catalogs */
-.myfeed-nav .btn-group a[href$="/locale/nl"],
-.myfeed-nav .btn-group a[href$="/locale/ru"] {
-  font-size: 0 !important;
-}
-.myfeed-nav .btn-group a[href$="/locale/nl"]::after {
-  content: "NL";
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-}
-.myfeed-nav .btn-group a[href$="/locale/ru"]::after {
-  content: "RU";
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+/* Wall stays single-language (EN); only the main site is multilingual */
+.myfeed-nav .btn-group:has(a[href*="/locale/"]) {
+  display: none !important;
 }
 .myfeed-nav > .btn-group {
   margin-left: auto;
