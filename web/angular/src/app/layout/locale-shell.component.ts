@@ -22,6 +22,7 @@ import { LOCALES, Locale } from '../core/models';
           <a [routerLink]="i18n.link('commissions')" routerLinkActive="active" (click)="menuOpen.set(false)">{{ i18n.t().nav.commissions }}</a>
           <a [routerLink]="i18n.link('process')" routerLinkActive="active" (click)="menuOpen.set(false)">{{ i18n.t().nav.process }}</a>
           <a [routerLink]="i18n.link('about')" routerLinkActive="active" (click)="menuOpen.set(false)">{{ i18n.t().nav.about }}</a>
+          <a href="/wall/" (click)="menuOpen.set(false)">{{ i18n.t().nav.wall }}</a>
           <a [routerLink]="i18n.link('contact')" routerLinkActive="active" class="nav__cta" (click)="menuOpen.set(false)">{{ i18n.t().nav.contact }}</a>
           <div class="locales locales--mobile">
             @for (loc of locales; track loc) {
@@ -60,6 +61,7 @@ import { LOCALES, Locale } from '../core/models';
             <li><a [routerLink]="i18n.link('works')">{{ i18n.t().nav.works }}</a></li>
             <li><a [routerLink]="i18n.link('showroom')">{{ i18n.t().nav.showroom }}</a></li>
             <li><a [routerLink]="i18n.link('about')">{{ i18n.t().nav.about }}</a></li>
+            <li><a href="/wall/">{{ i18n.t().nav.wall }}</a></li>
           </ul>
         </div>
         <div>

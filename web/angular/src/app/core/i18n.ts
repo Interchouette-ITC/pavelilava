@@ -1,7 +1,7 @@
 import { Locale } from './models';
 
 export interface SiteDict {
-  nav: { works: string; showroom: string; commissions: string; process: string; about: string; contact: string };
+  nav: { works: string; showroom: string; commissions: string; process: string; about: string; wall: string; contact: string };
   citiesStrip: string;
   intakeStrip: string;
   hero: { viewProject: string; requestQuote: string; pause: string; play: string; prev: string; next: string };
@@ -81,7 +81,7 @@ export interface SiteDict {
 
 export const DICT: Record<Locale, SiteDict> = {
   en: {
-    nav: { works: 'Works', showroom: 'Showroom', commissions: 'Commissions', process: 'Process', about: 'About', contact: 'Contact' },
+    nav: { works: 'Works', showroom: 'Showroom', commissions: 'Commissions', process: 'Process', about: 'About', wall: 'Wall', contact: 'Contact' },
     citiesStrip: 'AMSTERDAM · PARIS · BERLIN · NEW YORK · MOSCOW',
     intakeStrip: 'Commission intake open for the Netherlands & France',
     hero: { viewProject: 'View work', requestQuote: 'Request a quote', pause: 'Pause', play: 'Play', prev: 'Previous slide', next: 'Next slide' },
@@ -251,7 +251,7 @@ export const DICT: Record<Locale, SiteDict> = {
     },
   },
   fr: {
-    nav: { works: 'Œuvres', showroom: 'Showroom', commissions: 'Commandes', process: 'Processus', about: 'À propos', contact: 'Contact' },
+    nav: { works: 'Œuvres', showroom: 'Showroom', commissions: 'Commandes', process: 'Processus', about: 'À propos', wall: 'Mur', contact: 'Contact' },
     citiesStrip: 'AMSTERDAM · PARIS · BERLIN · NEW YORK · MOSCOU',
     intakeStrip: 'Prise de commandes ouverte pour les Pays-Bas et la France',
     hero: { viewProject: 'Voir l’œuvre', requestQuote: 'Demander un devis', pause: 'Pause', play: 'Lecture', prev: 'Diapositive précédente', next: 'Diapositive suivante' },
@@ -421,7 +421,7 @@ export const DICT: Record<Locale, SiteDict> = {
     },
   },
   nl: {
-    nav: { works: 'Werken', showroom: 'Showroom', commissions: 'Opdrachten', process: 'Werkwijze', about: 'Over', contact: 'Contact' },
+    nav: { works: 'Werken', showroom: 'Showroom', commissions: 'Opdrachten', process: 'Werkwijze', about: 'Over', wall: 'Wall', contact: 'Contact' },
     citiesStrip: 'AMSTERDAM · PARIJS · BERLIJN · NEW YORK · MOSKOU',
     intakeStrip: 'Opdrachtaanvragen geopend voor Nederland en Frankrijk',
     hero: { viewProject: 'Bekijk werk', requestQuote: 'Offerte aanvragen', pause: 'Pauzeer', play: 'Afspelen', prev: 'Vorige dia', next: 'Volgende dia' },
@@ -591,7 +591,7 @@ export const DICT: Record<Locale, SiteDict> = {
     },
   },
   ru: {
-    nav: { works: 'Работы', showroom: 'Шоурум', commissions: 'Заказы', process: 'Процесс', about: 'О художнике', contact: 'Контакт' },
+    nav: { works: 'Работы', showroom: 'Шоурум', commissions: 'Заказы', process: 'Процесс', about: 'О художнике', wall: 'Стена', contact: 'Контакт' },
     citiesStrip: 'АМСТЕРДАМ · ПАРИЖ · БЕРЛИН · НЬЮ-ЙОРК · МОСКВА',
     intakeStrip: 'Приём заказов открыт для Нидерландов и Франции',
     hero: { viewProject: 'Смотреть работу', requestQuote: 'Запросить расчёт', pause: 'Пауза', play: 'Старт', prev: 'Предыдущий слайд', next: 'Следующий слайд' },
