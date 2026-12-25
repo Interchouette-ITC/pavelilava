@@ -1,0 +1,6 @@
+inquiry_subject = "New inquiry [{ref}] — {name} ({city}, {country})"
+inquiry_heading = "New commission or artwork inquiry"
+inquiry_footer = "Submitted via pavelilava.devs.surf — commissions handled by Interchouette."
+inquiry_received = "Your inquiry has been recorded. Reference: {ref}"
+rate_limited = "Too many inquiries submitted recently. Please try again later."
+invalid_email = "Please enter a valid email address."

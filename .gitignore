@@ -15,3 +15,11 @@
 *.swo
 .DS_Store
 Thumbs.db
+
+# Raw source media (never commit originals)
+assets/
+/target/
+node_modules/
+dist/
+.angular/
+coverage/

@@ -1,0 +1,6 @@
+inquiry_subject = "Новая заявка [{ref}] — {name} ({city}, {country})"
+inquiry_heading = "Новая заявка на заказ или работу"
+inquiry_footer = "Отправлено через pavelilava.devs.surf — заказы ведёт Interchouette."
+inquiry_received = "Ваша заявка сохранена. Номер: {ref}"
+rate_limited = "Слишком много заявок за короткое время. Попробуйте позже."
+invalid_email = "Укажите корректный адрес электронной почты."
