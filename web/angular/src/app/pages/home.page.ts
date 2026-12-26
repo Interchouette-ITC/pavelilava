@@ -85,8 +85,8 @@ import { Artwork, Collection, Slide, pickI18n, primarySrc, responsiveSrcSet } fr
           <a [routerLink]="i18n.link('works')" class="text-link">{{ i18n.t().home.viewAllWorks }} →</a>
         </div>
         <div class="col-grid">
-          @for (c of collections(); track c.id) {
-            <a [routerLink]="i18n.link('works')" [queryParams]="{ collection: c.slug }" class="col-card">
+          @for (c of collections(); track c.id; let i = $index) {
+            <a [routerLink]="i18n.link('works')" [queryParams]="{ collection: c.slug }" class="col-card" [style.--span]="collectionSpan(i)">
               <div class="col-card__media">
                 <img [src]="collectionCover(c.slug)" [alt]="pick(c.title_i18n)" loading="lazy" />
               </div>
@@ -205,10 +205,13 @@ import { Artwork, Collection, Slide, pickI18n, primarySrc, responsiveSrcSet } fr
     .text-link { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color 0.2s; }
     .text-link:hover { color: var(--terracotta); }
 
-    .col-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.75rem; }
+    /* 12-column grid: each row is filled evenly (5 cards -> 3 + 2), see collectionSpan(). */
+    .col-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.75rem; }
+    .col-grid .col-card { grid-column: span var(--span, 4); }
     .col-card { display: flex; flex-direction: column; background: var(--chalk); border: 1px solid var(--rule); transition: transform 0.35s var(--ease); }
     .col-card:hover { transform: translateY(-3px); }
-    .col-card__media { aspect-ratio: 4/3; overflow: hidden; background: var(--stone); }
+    /* Fixed height so wider cards on a shorter row keep the same image height. */
+    .col-card__media { height: clamp(190px, 17vw, 250px); overflow: hidden; background: var(--stone); }
     .col-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
     .col-card:hover .col-card__media img { transform: scale(1.04); }
     .col-card__body { padding: 1.25rem; }
@@ -216,7 +219,7 @@ import { Artwork, Collection, Slide, pickI18n, primarySrc, responsiveSrcSet } fr
     .col-card h3 { font-size: 1.45rem; }
     .col-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
 
-    .sr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+    .sr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; }
     .sr-card { display: flex; flex-direction: column; }
     .sr-card__img-wrap { aspect-ratio: 4/5; overflow: hidden; background: var(--stone); border: 1px solid var(--rule); }
     .sr-card__img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
@@ -237,10 +240,22 @@ import { Artwork, Collection, Slide, pickI18n, primarySrc, responsiveSrcSet } fr
     .cta-band__h { font-size: clamp(2rem, 3.8vw, 3rem); color: #fff; margin-bottom: 0.65rem; max-width: 24ch; }
     .cta-band p { margin: 0; color: rgba(245,241,234,0.76); max-width: 56ch; }
 
-    @media (max-width: 1024px) { .steps-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1024px) {
+      .steps-row { grid-template-columns: repeat(2, 1fr); }
+      .col-grid { grid-template-columns: repeat(2, 1fr); }
+      .col-grid .col-card { grid-column: span 1; }
+      /* An odd last card fills the row instead of sitting alone. */
+      .col-grid .col-card:last-child:nth-child(odd) { grid-column: span 2; }
+      .col-card__media { height: auto; aspect-ratio: 4/3; }
+      .sr-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 760px) {
       .manifesto { grid-template-columns: 1fr; }
       .steps-row { grid-template-columns: 1fr; }
+      .col-grid { grid-template-columns: 1fr; }
+      .col-grid .col-card,
+      .col-grid .col-card:last-child:nth-child(odd) { grid-column: span 1; }
+      .sr-grid { grid-template-columns: 1fr; }
       .hero__controls { flex-wrap: wrap; }
     }
   `],
@@ -260,7 +275,7 @@ export class HomePage implements OnInit, OnDestroy {
     this.api.getSlides().subscribe({ next: (s) => this.slides.set(s) });
     this.api.getCollections().subscribe({ next: (c) => this.collections.set(c) });
     this.api.getArtworks({ forSale: true }).subscribe({
-      next: (list) => this.showroomSample.set(list.filter((w) => w.availability !== 'sold').slice(0, 3)),
+      next: (list) => this.showroomSample.set(list.filter((w) => w.availability !== 'sold').slice(0, 4)),
     });
     this.timer = setInterval(() => {
       if (!this.paused() && this.slides().length > 1) this.next();
@@ -292,6 +307,26 @@ export class HomePage implements OnInit, OnDestroy {
   pick(t: Parameters<typeof pickI18n>[0]): string { return pickI18n(t, this.i18n.locale()); }
   primary(k: string, mw: number): string { return primarySrc(k, mw); }
   srcset(k: string, mw: number): string { return responsiveSrcSet(k, mw); }
+
+  /**
+   * Desktop span on a 12-column grid so every row is filled.
+   * Rows hold at most 4 cards, and cards are spread evenly across rows:
+   * 5 -> 3 + 2, 6 -> 3 + 3, 7 -> 4 + 3, 8 -> 4 + 4.
+   */
+  collectionSpan(index: number): number {
+    const n = this.collections().length;
+    if (n <= 0) return 12;
+    const rows = Math.ceil(n / 4);
+    const base = Math.floor(n / rows);
+    const extra = n % rows;
+    let start = 0;
+    for (let r = 0; r < rows; r++) {
+      const size = base + (r < extra ? 1 : 0);
+      if (index < start + size) return Math.max(1, Math.floor(12 / size));
+      start += size;
+    }
+    return 4;
+  }
 
   collectionCover(slug: string): string {
     const map: Record<string, string> = {
