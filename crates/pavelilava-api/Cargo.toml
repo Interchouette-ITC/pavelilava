@@ -14,6 +14,7 @@ actix-multipart = "0.7"
 actix-web = "4"
 chrono = { workspace = true }
 futures-util = "0.3"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
 pavelilava-domain = { workspace = true }
 pavelilava-persist = { workspace = true }
 serde = { workspace = true }

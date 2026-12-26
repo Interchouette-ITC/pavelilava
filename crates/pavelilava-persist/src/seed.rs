@@ -1094,7 +1094,7 @@ const ARTWORKS: &[ArtworkSeed] = &[
             "Фигура в полный рост, написанная в приглушённых тонах на бледном серо-голубом фоне, снята в мастерской.",
         ),
         medium: ("Painting", "Peinture", "Schildering", "Живопись"),
-        year: 0,
+        year: 2017,
         surface: "Canvas or board",
         width: 900,
         height: 1600,
@@ -2241,15 +2241,7 @@ pub async fn seed_all(pool: &PgPool) -> Result<(), Box<dyn std::error::Error>> {
                 slug, reference_code, collection_id, title_i18n, story_i18n, medium_i18n,
                 year, surface, for_sale, availability, featured_hero, sort_order, published
              ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,TRUE)
-             ON CONFLICT (slug) DO UPDATE SET
-               collection_id = EXCLUDED.collection_id,
-               title_i18n = EXCLUDED.title_i18n,
-               story_i18n = EXCLUDED.story_i18n,
-               medium_i18n = EXCLUDED.medium_i18n,
-               year = EXCLUDED.year,
-               surface = EXCLUDED.surface,
-               featured_hero = EXCLUDED.featured_hero,
-               sort_order = EXCLUDED.sort_order
+             ON CONFLICT (slug) DO NOTHING
              RETURNING id",
         )
         .bind(a.slug)
@@ -2264,9 +2256,18 @@ pub async fn seed_all(pool: &PgPool) -> Result<(), Box<dyn std::error::Error>> {
         .bind(a.availability)
         .bind(a.featured_hero)
         .bind(a.sort)
-        .fetch_one(pool)
+        .fetch_optional(pool)
         .await?;
-        let art_id: Uuid = row.get("id");
+        // Existing artworks keep admin edits; only missing rows are inserted.
+        let art_id: Uuid = match row {
+            Some(r) => r.get("id"),
+            None => {
+                sqlx::query_scalar("SELECT id FROM artworks WHERE slug = $1")
+                    .bind(a.slug)
+                    .fetch_one(pool)
+                    .await?
+            }
+        };
         art_ids.insert(a.slug, art_id);
 
         let existing_media: i64 = sqlx::query_scalar(

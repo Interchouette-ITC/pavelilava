@@ -22,7 +22,7 @@ use uuid::Uuid;
 use crate::mailer::{build_inquiry_email, send_sync};
 use crate::state::{ADMIN_COOKIE_NAME, AppState, CSRF_HEADER_NAME, query_param};
 
-fn json_response(status: u16, body: &impl Serialize) -> Response {
+pub(crate) fn json_response(status: u16, body: &impl Serialize) -> Response {
     match serde_json::to_string(body) {
         Ok(s) => Response::new(status)
             .with_body(s.into_bytes())
@@ -33,7 +33,7 @@ fn json_response(status: u16, body: &impl Serialize) -> Response {
     }
 }
 
-fn json_err(status: u16, code: &str, message: &str) -> Response {
+pub(crate) fn json_err(status: u16, code: &str, message: &str) -> Response {
     json_response(status, &json!({ "error": code, "message": message }))
 }
 
@@ -54,7 +54,7 @@ fn extract_session_token(req: &Request) -> Option<String> {
     parse_cookie_value(header, ADMIN_COOKIE_NAME)
 }
 
-async fn require_admin(
+pub(crate) async fn require_admin(
     req: &Request,
     state: &AppState,
     check_csrf: bool,
@@ -158,6 +158,26 @@ pub fn build_kernel(state: AppState) -> AsyncHttpKernel {
         "admin_settings",
         "/admin/settings",
         vec![Method::Get],
+    ));
+    let _ = routes.add(Route::new(
+        "admin_artwork_create",
+        "/admin/artworks",
+        vec![Method::Post],
+    ));
+    let _ = routes.add(Route::new(
+        "admin_artwork_details",
+        "/admin/artworks/{id}/details",
+        vec![Method::Put],
+    ));
+    let _ = routes.add(Route::new(
+        "admin_slide_delete",
+        "/admin/slides/{id}",
+        vec![Method::Delete],
+    ));
+    let _ = routes.add(Route::new(
+        "admin_inquiry_delete",
+        "/admin/inquiries/{id}",
+        vec![Method::Delete],
     ));
     let _ = routes.add(Route::new(
         "admin_setting_put",
@@ -313,6 +333,12 @@ async fn dispatch_route(
             Err(resp) => resp,
         },
         "admin_setting_put" => handle_admin_setting_put(req, params, &state).await,
+        "admin_artwork_create" => crate::admin_manage::create_artwork(req, &state).await,
+        "admin_artwork_details" => {
+            crate::admin_manage::update_artwork_details(req, params, &state).await
+        }
+        "admin_slide_delete" => crate::admin_manage::delete_slide(req, params, &state).await,
+        "admin_inquiry_delete" => crate::admin_manage::delete_inquiry(req, params, &state).await,
         _ => json_err(404, "not_found", "Endpoint not found."),
     }
 }
@@ -370,7 +396,7 @@ pub async fn process_inquiry(
     let ref_code = format!(
         "INQ-{}-{}",
         Utc::now().format("%Y%m%d"),
-        &Uuid::new_v4().simple().to_string()[..6].to_ascii_uppercase()
+        Uuid::new_v4().simple().to_string()[..6].to_ascii_uppercase()
     );
     let loc = pavelilava_domain::Locale::from_code(&input.locale);
     let inquiry_id = match pavelilava_persist::insert_inquiry(
