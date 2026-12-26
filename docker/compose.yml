@@ -1,13 +1,13 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-pavelilava}
       POSTGRES_USER: ${POSTGRES_USER:-pavelilava}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pavelilava_local_dev}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pavelilava} -d ${POSTGRES_DB:-pavelilava}"]
       interval: 5s
