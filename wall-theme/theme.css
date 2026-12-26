@@ -338,3 +338,24 @@ body.myfeed::after {
     margin-left: 0;
   }
 }
+
+/* Header image: studio corner with a canvas, from the site media */
+.myfeed-public-header::after,
+.myfeed-shell > header::after {
+  content: "" !important;
+  display: block !important;
+  order: 3;
+  width: 100%;
+  aspect-ratio: 1080 / 520;
+  max-height: 420px;
+  margin-top: 0.35rem;
+  background: url('/media/works/studio-corner-canvas-1080.webp') center 45% / cover no-repeat;
+  border: 1px solid var(--rule);
+}
+
+@media (max-width: 600px) {
+  .myfeed-public-header::after,
+  .myfeed-shell > header::after {
+    aspect-ratio: 4 / 3;
+  }
+}

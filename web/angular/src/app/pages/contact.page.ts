@@ -50,8 +50,10 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
               <div class="eyebrow">{{ i18n.t().contact.referenceLabel }}</div>
               <h2 class="serif">{{ i18n.t().contact.successTitle }}</h2>
               <p>{{ i18n.t().contact.successBody }}</p>
-              <div class="ref-code tabular">{{ ref }}</div>
-              <button type="button" class="btn btn--outline" (click)="resetForm()">{{ i18n.t().contact.another }}</button>
+              <div class="success-actions">
+                <div class="ref-code tabular">{{ ref }}</div>
+                <button type="button" class="btn btn--outline" (click)="resetForm()">{{ i18n.t().contact.another }}</button>
+              </div>
             </div>
           } @else {
             <form (ngSubmit)="submit()" class="form" novalidate>
@@ -226,7 +228,9 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
     .success-box { padding: 2.5rem; background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--sage); }
     .success-box h2 { font-size: 2.2rem; margin: 0.4rem 0 0.75rem; }
     .success-box p { color: var(--muted); margin: 0 0 1.25rem; }
-    .ref-code { font-size: 1.3rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink); padding: 0.65rem 1rem; background: var(--chalk); border: 1px solid var(--rule); display: inline-block; margin-bottom: 1.5rem; }
+    .ref-code { font-size: 1.3rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink); padding: 0.65rem 1rem; background: var(--chalk); border: 1px solid var(--rule); display: inline-block; margin-bottom: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .success-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .success-actions .btn { max-width: 100%; white-space: normal; text-align: left; }
     @media (max-width: 860px) { .contact-layout, .row2, .row3 { grid-template-columns: 1fr; } }
   `],
 })
