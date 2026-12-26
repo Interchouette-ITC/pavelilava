@@ -23,7 +23,7 @@ import { I18nService } from '../core/i18n.service';
             src="/media/works/artist-portrait-1080.webp"
             srcset="/media/works/artist-portrait-480.webp 480w, /media/works/artist-portrait-1080.webp 1080w"
             sizes="(max-width: 900px) 100vw, 42vw"
-            alt="Pavel Ilava official portrait"
+            [alt]="i18n.t().about.portraitAlt"
           />
           <figcaption class="eyebrow">{{ i18n.t().about.portraitCaption }}</figcaption>
         </figure>
