@@ -76,7 +76,7 @@ import { LOCALES, Locale } from '../core/models';
       </div>
       <div class="ftr__bottom">
         <div class="container ftr__bottom-inner">
-          <span>{{ i18n.t().footer.copyright }}</span>
+          <span>{{ i18n.t().footer.copyright }} <a href="https://interchouette.net/" target="_blank" rel="noopener" class="ftr__itc-link">Interchouette</a></span>
           <a [routerLink]="i18n.link('legal')" class="ftr__itc">{{ i18n.t().footer.handledBy }}</a>
         </div>
       </div>
@@ -122,6 +122,8 @@ import { LOCALES, Locale } from '../core/models';
     .ftr__bottom { border-top: 1px solid var(--rule-light); padding: 1.35rem 0; font-size: 0.76rem; color: rgba(245, 241, 234, 0.6); }
     .ftr__bottom-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
     .ftr__itc:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .ftr__itc-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(245, 241, 234, 0.35); text-underline-offset: 3px; }
+    .ftr__itc-link:hover { color: #fff; text-decoration-color: #fff; }
 
     @media (max-width: 980px) {
       .nav {

@@ -46,7 +46,7 @@ export interface SiteDict {
     statementTitle: string; statementP1: string; statementP2: string; statementP3: string;
     citiesTitle: string; citiesNote: string;
     atelierEyebrow: string; atelierTitle: string; atelierLead: string;
-    portraitCaption: string;
+    portraitCaption: string; portraitAlt: string;
   };
   contact: {
     eyebrow: string; title: string; lead: string;
@@ -176,7 +176,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Amsterdam · Paris · Berlin · New York · Moscow — Commission intake currently open for NL & FR via Interchouette.',
       atelierEyebrow: 'Craft & Structure', atelierTitle: 'Atelier & Timber Work',
       atelierLead: 'Alongside painting, the studio constructs solid-wood worktables, structural joinery, and custom easels supporting heavy panels and field work.',
-      portraitCaption: 'Pavel Ilava — Studio portrait',
+      portraitCaption: 'Pavel Ilava in the metro',
+      portraitAlt: 'Pavel Ilava in the metro',
     },
     contact: {
       eyebrow: 'Commission & Showroom Intake', title: 'Request a Quote or Enquire',
@@ -247,7 +248,7 @@ export const DICT: Record<Locale, SiteDict> = {
       tagline: 'Architectural murals, mineral plaster walls, paintings, and painted objects.',
       explore: 'Explore', commission: 'Commissions',
       handledBy: 'Commissions handled by Interchouette (NL & FR) · Publisher & Imprint',
-      legalLink: 'Legal & Privacy', copyright: '© 2026 Pavel Ilava · Published by Interchouette',
+      legalLink: 'Legal & Privacy', copyright: '© 2026 Pavel Ilava · Published by',
     },
   },
   fr: {
@@ -346,7 +347,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Amsterdam · Paris · Berlin · New York · Moscou — Commandes actuellement ouvertes pour NL & FR via Interchouette.',
       atelierEyebrow: 'Matière & Structure', atelierTitle: 'Atelier & Travail du bois',
       atelierLead: 'En parallèle de la peinture, l’atelier réalise tables en bois massif, assemblages tenon-mortaise et chevalets sur mesure.',
-      portraitCaption: 'Pavel Ilava — Portrait d’atelier',
+      portraitCaption: 'Pavel Ilava dans le métro',
+      portraitAlt: 'Pavel Ilava dans le métro',
     },
     contact: {
       eyebrow: 'Commandes & Showroom', title: 'Demander un devis ou des renseignements',
@@ -417,7 +419,7 @@ export const DICT: Record<Locale, SiteDict> = {
       tagline: 'Fresques murales, enduits minéraux, peintures et objets peints.',
       explore: 'Explorer', commission: 'Commandes',
       handledBy: 'Commandes gérées par Interchouette (NL & FR) · Éditeur & Mentions',
-      legalLink: 'Mentions & RGPD', copyright: '© 2026 Pavel Ilava · Édité par Interchouette',
+      legalLink: 'Mentions & RGPD', copyright: '© 2026 Pavel Ilava · Édité par',
     },
   },
   nl: {
@@ -516,7 +518,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Amsterdam · Parijs · Berlijn · New York · Moskou — Opdrachtintake momenteel geopend voor NL & FR via Interchouette.',
       atelierEyebrow: 'Ambacht & Constructie', atelierTitle: 'Atelier & Houtwerk',
       atelierLead: 'Naast het schilderen bouwt het atelier massief houten werktafels, pen-en-gatverbindingen en zware schildersezels.',
-      portraitCaption: 'Pavel Ilava — Atelierportret',
+      portraitCaption: 'Pavel Ilava in de metro',
+      portraitAlt: 'Pavel Ilava in de metro',
     },
     contact: {
       eyebrow: 'Opdracht- & Showroomaanvraag', title: 'Offerte of informatie aanvragen',
@@ -587,7 +590,7 @@ export const DICT: Record<Locale, SiteDict> = {
       tagline: 'Muurschilderingen, minerale pleisterwanden, schilderijen en beschilderde objecten.',
       explore: 'Ontdek', commission: 'Opdrachten',
       handledBy: 'Opdrachten beheerd door Interchouette (NL & FR) · Uitgever & Colofon',
-      legalLink: 'Colofon & AVG', copyright: '© 2026 Pavel Ilava · Uitgegeven door Interchouette',
+      legalLink: 'Colofon & AVG', copyright: '© 2026 Pavel Ilava · Uitgegeven door',
     },
   },
   ru: {
@@ -686,7 +689,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Амстердам · Париж · Берлин · Нью-Йорк · Москва — приём заказов открыт для NL и FR через Interchouette.',
       atelierEyebrow: 'Ремесло и структура', atelierTitle: 'Мастерская и работа по дереву',
       atelierLead: 'Помимо живописи, в мастерской создаются столы из массива, столярные соединения и устойчивые мольберты для тяжёлых панелей.',
-      portraitCaption: 'Павел Илава — портрет',
+      portraitCaption: 'Павел Илава в метро',
+      portraitAlt: 'Павел Илава в метро',
     },
     contact: {
       eyebrow: 'Заявка на заказ или покупку', title: 'Запросить расчёт',
@@ -757,7 +761,7 @@ export const DICT: Record<Locale, SiteDict> = {
       tagline: 'Архитектурные муралы, минеральная штукатурка, живопись и расписные объекты.',
       explore: 'Разделы', commission: 'Заказы',
       handledBy: 'Заказы ведёт Interchouette (NL и FR) · Издатель и правовая информация',
-      legalLink: 'Правовая информация', copyright: '© 2026 Павел Илава · Издатель: Interchouette',
+      legalLink: 'Правовая информация', copyright: '© 2026 Павел Илава · Издатель:',
     },
   },
 };
