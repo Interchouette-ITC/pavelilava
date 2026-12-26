@@ -210,7 +210,7 @@ fn store_image(state: &AppState, bytes: &[u8], stem_hint: &str) -> Result<Stored
             })
     };
     save_webp(480, "-480.webp")?;
-    
+
     if bw > 480 {
         save_webp(1080, "-1080.webp")?;
     }
