@@ -4,6 +4,7 @@ mod admin_manage;
 mod admin_uploads;
 mod http_routes;
 mod mailer;
+mod seo;
 mod state;
 mod uploads;
 
@@ -114,6 +115,7 @@ async fn main() -> std::io::Result<()> {
                 "/admin/slides",
                 web::post().to(crate::admin_uploads::create_slide),
             )
+            .route("/sitemap.xml", web::get().to(crate::seo::sitemap))
             .default_service(web::to(kernel_bridge))
     })
     .bind(&bind)?

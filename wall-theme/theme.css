@@ -377,3 +377,20 @@ body.myfeed::after {
   height: auto !important;
   object-fit: contain !important;
 }
+
+/* Language switcher: MyFeed shows untranslated "lang_nl" / "lang_ru" labels. */
+a[href$="/locale/nl"],
+a[href$="/locale/ru"] {
+  font-size: 0 !important;
+}
+a[href$="/locale/nl"]::after,
+a[href$="/locale/ru"]::after {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+a[href$="/locale/nl"]::after {
+  content: "NL";
+}
+a[href$="/locale/ru"]::after {
+  content: "RU";
+}

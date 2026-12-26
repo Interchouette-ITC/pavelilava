@@ -36,7 +36,8 @@ import { Artwork, Collection, pickI18n, primarySrc, responsiveSrcSet } from '../
         @if (view() === 'masonry') {
           <div class="masonry">
             @for (w of filtered(); track w.id; let i = $index) {
-              <figure class="masonry__item" (click)="openLightbox(i)">
+              <figure class="masonry__item">
+                <a class="card-link" [href]="i18n.link('works/' + w.slug)" (click)="onCardClick($event, i)">
                 @if (w.media[0]) {
                   <img
                     [src]="primary(w.media[0].storage_key, w.media[0].max_width)"
@@ -50,13 +51,15 @@ import { Artwork, Collection, pickI18n, primarySrc, responsiveSrcSet } from '../
                   <div class="cap-title serif">{{ pick(w.title_i18n) }}</div>
                   <div class="cap-meta">{{ pick(w.medium_i18n) }}@if (w.year) { · {{ w.year }}}</div>
                 </figcaption>
+                </a>
               </figure>
             }
           </div>
         } @else {
           <div class="filmstrip" role="region" aria-label="Editorial filmstrip">
             @for (w of filtered(); track w.id; let i = $index) {
-              <figure class="film-frame" (click)="openLightbox(i)">
+              <figure class="film-frame">
+                <a class="card-link" [href]="i18n.link('works/' + w.slug)" (click)="onCardClick($event, i)">
                 @if (w.media[0]) {
                   <img [src]="primary(w.media[0].storage_key, w.media[0].max_width)" [alt]="pick(w.title_i18n)" loading="lazy" />
                 }
@@ -65,6 +68,7 @@ import { Artwork, Collection, pickI18n, primarySrc, responsiveSrcSet } from '../
                   <div class="cap-title serif">{{ pick(w.title_i18n) }}</div>
                   <div class="cap-meta">{{ pick(w.medium_i18n) }}@if (w.year) { · {{ w.year }}}</div>
                 </figcaption>
+                </a>
               </figure>
             }
           </div>
@@ -115,6 +119,7 @@ import { Artwork, Collection, pickI18n, primarySrc, responsiveSrcSet } from '../
     .view-toggle button.active { background: var(--ink); color: var(--chalk); }
 
     .masonry { columns: 3 280px; column-gap: 1.75rem; }
+    .card-link { display: block; color: inherit; text-decoration: none; }
     .masonry__item { break-inside: avoid; margin: 0 0 2rem; cursor: pointer; }
     .masonry__item img { width: 100%; height: auto; border: 1px solid var(--rule); background: var(--stone); transition: opacity 0.3s, transform 0.45s var(--ease); }
     .masonry__item:hover img { opacity: 0.92; transform: translateY(-2px); }
@@ -272,6 +277,13 @@ export class WorksPage implements OnInit, OnDestroy {
   filterCollection(slug: string | null): void {
     this.selectedCollection.set(slug);
     void this.router.navigate([], { queryParams: { collection: slug ?? undefined }, queryParamsHandling: 'merge' });
+  }
+
+  /** Plain click opens the lightbox; modified clicks follow the crawlable link to the work page. */
+  onCardClick(ev: MouseEvent, i: number): void {
+    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    this.openLightbox(i);
   }
 
   openLightbox(i: number): void {
