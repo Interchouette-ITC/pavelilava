@@ -318,7 +318,7 @@ pub fn validate_inquiry(input: &CreateInquiryInput) -> ConstraintViolationList {
     let mut violations = ConstraintViolationList::new();
     let not_blank = NotBlank;
     let short_len = Length::new(2, 120);
-    let msg_len = Length::new(10, 4000);
+    let msg_len = Length::new(1, 4000);
     let email_fmt = EmailFormat;
     not_blank.validate(&input.name, "name", &mut violations);
     if !input.name.trim().is_empty() {

@@ -60,6 +60,7 @@ export interface SiteDict {
     consent: string; submit: string; submitting: string;
     successTitle: string; successBody: string; referenceLabel: string; another: string;
     errGeneric: string; errRequired: string; errCountry: string; errConsent: string;
+    errName: string; errNameShort: string; errEmail: string; errEmailFormat: string; errCity: string; errCityShort: string; errMessage: string; errFixFields: string;
     requestTypes: Record<string, string>;
     clientTypes: Record<string, string>;
     surfaces: Record<string, string>;
@@ -69,7 +70,7 @@ export interface SiteDict {
     eyebrow: string; title: string; lead: string;
     publisherTitle: string; publisherIntro: string;
     roleClarification: string;
-    kvkLabel: string; vatLabel: string; locationLabel: string; websiteLabel: string; serviceAreaLabel: string; serviceAreaValue: string;
+    kvkLabel: string; locationLabel: string; websiteLabel: string; serviceAreaLabel: string; serviceAreaValue: string;
     privacyTitle: string; privacyBody1: string; privacyBody2: string; privacyBody3: string;
     termsTitle: string; termsBody: string;
   };
@@ -176,8 +177,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Amsterdam · Paris · Berlin · New York · Moscow — Commission intake currently open for NL & FR via Interchouette.',
       atelierEyebrow: 'Craft & Structure', atelierTitle: 'Atelier & Timber Work',
       atelierLead: 'Alongside painting, the studio constructs solid-wood worktables, structural joinery, and custom easels supporting heavy panels and field work.',
-      portraitCaption: 'Pavel Ilava in the metro',
-      portraitAlt: 'Pavel Ilava in the metro',
+      portraitCaption: 'Pavel Ilava, Painter, Muralist',
+      portraitAlt: 'Pavel Ilava, Painter, Muralist',
     },
     contact: {
       eyebrow: 'Commission & Showroom Intake', title: 'Request a Quote or Enquire',
@@ -201,6 +202,14 @@ export const DICT: Record<Locale, SiteDict> = {
       errRequired: 'Please complete all required fields.',
       errCountry: 'Please select Netherlands, France, or Other.',
       errConsent: 'GDPR/AVG consent is required before submitting.',
+      errName: 'Please enter your full name.',
+      errNameShort: 'Your name must be at least 2 characters.',
+      errEmail: 'Please enter your email address.',
+      errEmailFormat: 'Please enter a valid email address.',
+      errCity: 'Please enter your city.',
+      errCityShort: 'The city must be at least 2 characters.',
+      errMessage: 'Please describe your project or enquiry.',
+      errFixFields: 'Please correct the highlighted fields.',
       requestTypes: {
         trowel_wall: 'Trowel / textured plaster wall',
         painted_mural: 'Painted mural / fresco',
@@ -236,7 +245,7 @@ export const DICT: Record<Locale, SiteDict> = {
       publisherTitle: 'Site Publisher & Imprint',
       publisherIntro: 'This website is published and operated by Interchouette, a Dutch sole proprietorship (ZZP) based in Hilversum, Netherlands.',
       roleClarification: 'Interchouette is the site publisher and commercial intermediary handling commission intake for the Netherlands and France — not the artist. All artworks and wall paintings presented belong to Pavel Ilava.',
-      kvkLabel: 'KvK (Dutch Chamber of Commerce)', vatLabel: 'VAT / BTW ID', locationLabel: 'Registered locality', websiteLabel: 'Publisher website', serviceAreaLabel: 'Active commission area', serviceAreaValue: 'Netherlands & France',
+      kvkLabel: 'KvK (Dutch Chamber of Commerce)', locationLabel: 'Registered locality', websiteLabel: 'Publisher website', serviceAreaLabel: 'Active commission area', serviceAreaValue: 'Netherlands & France',
       privacyTitle: 'Privacy & Data Protection (GDPR / AVG)',
       privacyBody1: 'When you submit the commission or showroom enquiry form, Interchouette stores your contact details, project message, and any uploaded photos strictly to evaluate and answer your request.',
       privacyBody2: 'Uploaded inquiry photos are stored in private access-controlled storage and are never published on the site. No third-party advertising trackers or external font CDNs are loaded; all fonts are self-hosted.',
@@ -347,8 +356,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Amsterdam · Paris · Berlin · New York · Moscou — Commandes actuellement ouvertes pour NL & FR via Interchouette.',
       atelierEyebrow: 'Matière & Structure', atelierTitle: 'Atelier & Travail du bois',
       atelierLead: 'En parallèle de la peinture, l’atelier réalise tables en bois massif, assemblages tenon-mortaise et chevalets sur mesure.',
-      portraitCaption: 'Pavel Ilava dans le métro',
-      portraitAlt: 'Pavel Ilava dans le métro',
+      portraitCaption: 'Pavel Ilava, peintre, muraliste',
+      portraitAlt: 'Pavel Ilava, peintre, muraliste',
     },
     contact: {
       eyebrow: 'Commandes & Showroom', title: 'Demander un devis ou des renseignements',
@@ -372,6 +381,14 @@ export const DICT: Record<Locale, SiteDict> = {
       errRequired: 'Veuillez compléter les champs obligatoires.',
       errCountry: 'Veuillez sélectionner Pays-Bas, France ou Autre.',
       errConsent: 'Le consentement RGPD/AVG est obligatoire.',
+      errName: 'Veuillez indiquer votre nom complet.',
+      errNameShort: 'Votre nom doit comporter au moins 2 caractères.',
+      errEmail: 'Veuillez indiquer votre adresse e-mail.',
+      errEmailFormat: 'Veuillez indiquer une adresse e-mail valide.',
+      errCity: 'Veuillez indiquer votre ville.',
+      errCityShort: 'La ville doit comporter au moins 2 caractères.',
+      errMessage: 'Veuillez décrire votre projet ou votre demande.',
+      errFixFields: 'Veuillez corriger les champs signalés.',
       requestTypes: {
         trowel_wall: 'Mur d’enduit / truelle',
         painted_mural: 'Peinture murale / fresque',
@@ -407,7 +424,7 @@ export const DICT: Record<Locale, SiteDict> = {
       publisherTitle: 'Éditeur du site (Imprint)',
       publisherIntro: 'Ce site est édité et exploité par Interchouette, entreprise individuelle néerlandaise (ZZP) établie à Hilversum, Pays-Bas.',
       roleClarification: 'Interchouette est l’éditeur du site et l’intermédiaire gérant les commandes pour les Pays-Bas et la France — et non l’artiste. Toutes les œuvres présentées appartiennent à Pavel Ilava.',
-      kvkLabel: 'KvK (Chambre de commerce NL)', vatLabel: 'Numéro de TVA / BTW', locationLabel: 'Ville d’établissement', websiteLabel: 'Site de l’éditeur', serviceAreaLabel: 'Zone de commande active', serviceAreaValue: 'Pays-Bas & France',
+      kvkLabel: 'KvK (Chambre de commerce NL)', locationLabel: 'Ville d’établissement', websiteLabel: 'Site de l’éditeur', serviceAreaLabel: 'Zone de commande active', serviceAreaValue: 'Pays-Bas & France',
       privacyTitle: 'Confidentialité & RGPD / AVG',
       privacyBody1: 'Lorsque vous utilisez le formulaire, Interchouette conserve vos coordonnées, votre message et vos photos jointes uniquement pour étudier et traiter votre demande.',
       privacyBody2: 'Les photos jointes sont stockées dans un espace privé protégé par authentification et ne sont jamais publiées. Aucun traceur publicitaire ni police externe n’est chargé.',
@@ -518,8 +535,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Amsterdam · Parijs · Berlijn · New York · Moskou — Opdrachtintake momenteel geopend voor NL & FR via Interchouette.',
       atelierEyebrow: 'Ambacht & Constructie', atelierTitle: 'Atelier & Houtwerk',
       atelierLead: 'Naast het schilderen bouwt het atelier massief houten werktafels, pen-en-gatverbindingen en zware schildersezels.',
-      portraitCaption: 'Pavel Ilava in de metro',
-      portraitAlt: 'Pavel Ilava in de metro',
+      portraitCaption: 'Pavel Ilava, schilder, muralist',
+      portraitAlt: 'Pavel Ilava, schilder, muralist',
     },
     contact: {
       eyebrow: 'Opdracht- & Showroomaanvraag', title: 'Offerte of informatie aanvragen',
@@ -543,6 +560,14 @@ export const DICT: Record<Locale, SiteDict> = {
       errRequired: 'Vul alle verplichte velden in.',
       errCountry: 'Kies Nederland, Frankrijk of Overig.',
       errConsent: 'AVG/GDPR-toestemming is verplicht.',
+      errName: 'Vul uw volledige naam in.',
+      errNameShort: 'Uw naam moet uit minimaal 2 tekens bestaan.',
+      errEmail: 'Vul uw e-mailadres in.',
+      errEmailFormat: 'Vul een geldig e-mailadres in.',
+      errCity: 'Vul uw plaats in.',
+      errCityShort: 'De plaats moet uit minimaal 2 tekens bestaan.',
+      errMessage: 'Beschrijf uw project of vraag.',
+      errFixFields: 'Corrigeer de gemarkeerde velden.',
       requestTypes: {
         trowel_wall: 'Spaanpleister / textuurwand',
         painted_mural: 'Muurschildering / fresco',
@@ -578,7 +603,7 @@ export const DICT: Record<Locale, SiteDict> = {
       publisherTitle: 'Uitgever van de website (Imprint)',
       publisherIntro: 'Deze website wordt uitgegeven en beheerd door Interchouette, een Nederlandse eenmanszaak (ZZP) gevestigd te Hilversum.',
       roleClarification: 'Interchouette is de uitgever en commerciële intermediair voor opdrachtaanvragen in Nederland en Frankrijk — niet de kunstenaar. Alle getoonde kunstwerken zijn van Pavel Ilava.',
-      kvkLabel: 'KvK-nummer', vatLabel: 'Btw-id', locationLabel: 'Vestigingsplaats', websiteLabel: 'Website uitgever', serviceAreaLabel: 'Actief werkgebied', serviceAreaValue: 'Nederland & Frankrijk',
+      kvkLabel: 'KvK-nummer', locationLabel: 'Vestigingsplaats', websiteLabel: 'Website uitgever', serviceAreaLabel: 'Actief werkgebied', serviceAreaValue: 'Nederland & Frankrijk',
       privacyTitle: 'Privacy & AVG / GDPR',
       privacyBody1: 'Wanneer u het formulier verstuurt, bewaart Interchouette uw contactgegevens, bericht en bijlagen uitsluitend om uw aanvraag te behandelen.',
       privacyBody2: 'Geüploade foto’s worden beveiligd opgeslagen en nooit gepubliceerd. De site gebruikt geen advertentietrackers en laadt lettertypes uitsluitend lokaal.',
@@ -689,8 +714,8 @@ export const DICT: Record<Locale, SiteDict> = {
       citiesNote: 'Амстердам · Париж · Берлин · Нью-Йорк · Москва — приём заказов открыт для NL и FR через Interchouette.',
       atelierEyebrow: 'Ремесло и структура', atelierTitle: 'Мастерская и работа по дереву',
       atelierLead: 'Помимо живописи, в мастерской создаются столы из массива, столярные соединения и устойчивые мольберты для тяжёлых панелей.',
-      portraitCaption: 'Павел Илава в метро',
-      portraitAlt: 'Павел Илава в метро',
+      portraitCaption: 'Павел Илава, художник, муралист',
+      portraitAlt: 'Павел Илава, художник, муралист',
     },
     contact: {
       eyebrow: 'Заявка на заказ или покупку', title: 'Запросить расчёт',
@@ -714,6 +739,14 @@ export const DICT: Record<Locale, SiteDict> = {
       errRequired: 'Заполните обязательные поля.',
       errCountry: 'Выберите Нидерланды, Францию или другую страну.',
       errConsent: 'Требуется согласие GDPR/AVG.',
+      errName: 'Укажите ваше полное имя.',
+      errNameShort: 'Имя должно содержать не менее 2 символов.',
+      errEmail: 'Укажите ваш адрес электронной почты.',
+      errEmailFormat: 'Укажите корректный адрес электронной почты.',
+      errCity: 'Укажите ваш город.',
+      errCityShort: 'Название города должно содержать не менее 2 символов.',
+      errMessage: 'Опишите ваш проект или запрос.',
+      errFixFields: 'Исправьте отмеченные поля.',
       requestTypes: {
         trowel_wall: 'Фактурная стена / шпатель',
         painted_mural: 'Роспись стены / фреска',
@@ -749,7 +782,7 @@ export const DICT: Record<Locale, SiteDict> = {
       publisherTitle: 'Издатель сайта (Imprint)',
       publisherIntro: 'Сайт издаётся и обслуживается нидерландской компанией Interchouette (ZZP), зарегистрированной в Хилверсюме.',
       roleClarification: 'Interchouette является издателем сайта и коммерческим посредником по заказам в Нидерландах и Франции — не художником. Все работы принадлежат Павлу Илаве.',
-      kvkLabel: 'KvK (Торговая палата NL)', vatLabel: 'Номер НДС / BTW', locationLabel: 'Город регистрации', websiteLabel: 'Сайт издателя', serviceAreaLabel: 'Активный регион заказов', serviceAreaValue: 'Нидерланды и Франция',
+      kvkLabel: 'KvK (Торговая палата NL)', locationLabel: 'Город регистрации', websiteLabel: 'Сайт издателя', serviceAreaLabel: 'Активный регион заказов', serviceAreaValue: 'Нидерланды и Франция',
       privacyTitle: 'Конфиденциальность и GDPR / AVG',
       privacyBody1: 'При отправке формы Interchouette хранит контактные данные, текст обращения и вложения исключительно для ответа на запрос.',
       privacyBody2: 'Загруженные фото хранятся в закрытом хранилище и никогда не публикуются. Рекламные трекеры и внешние CDN шрифтов не используются.',

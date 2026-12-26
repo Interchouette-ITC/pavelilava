@@ -80,7 +80,8 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
               <div class="row2">
                 <label class="field">
                   <span>{{ i18n.t().contact.name }} *</span>
-                  <input type="text" name="name" [(ngModel)]="form.name" required />
+                  <input type="text" name="name" [(ngModel)]="form.name" required [class.invalid]="!!fieldErrors()['name']" [attr.aria-invalid]="!!fieldErrors()['name']" />
+                  @if (fieldErrors()['name']; as e) { <small class="field-err" role="alert">{{ e }}</small> }
                 </label>
                 <label class="field">
                   <span>{{ i18n.t().contact.company }}</span>
@@ -91,7 +92,8 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
               <div class="row2">
                 <label class="field">
                   <span>{{ i18n.t().contact.email }} *</span>
-                  <input type="email" name="email" [(ngModel)]="form.email" required />
+                  <input type="email" name="email" [(ngModel)]="form.email" required [class.invalid]="!!fieldErrors()['email']" [attr.aria-invalid]="!!fieldErrors()['email']" />
+                  @if (fieldErrors()['email']; as e) { <small class="field-err" role="alert">{{ e }}</small> }
                 </label>
                 <label class="field">
                   <span>{{ i18n.t().contact.phone }}</span>
@@ -102,15 +104,17 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
               <div class="row2">
                 <label class="field">
                   <span>{{ i18n.t().contact.country }} *</span>
-                  <select name="country" [(ngModel)]="form.country" required>
+                  <select name="country" [(ngModel)]="form.country" required [class.invalid]="!!fieldErrors()['country']" [attr.aria-invalid]="!!fieldErrors()['country']">
                     <option value="NL">{{ i18n.t().contact.countryNL }}</option>
                     <option value="FR">{{ i18n.t().contact.countryFR }}</option>
                     <option value="OTHER">{{ i18n.t().contact.countryOther }}</option>
                   </select>
+                  @if (fieldErrors()['country']; as e) { <small class="field-err" role="alert">{{ e }}</small> }
                 </label>
                 <label class="field">
                   <span>{{ i18n.t().contact.city }} *</span>
-                  <input type="text" name="city" [(ngModel)]="form.city" required />
+                  <input type="text" name="city" [(ngModel)]="form.city" required [class.invalid]="!!fieldErrors()['city']" [attr.aria-invalid]="!!fieldErrors()['city']" />
+                  @if (fieldErrors()['city']; as e) { <small class="field-err" role="alert">{{ e }}</small> }
                 </label>
               </div>
 
@@ -159,7 +163,8 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
 
               <label class="field">
                 <span>{{ i18n.t().contact.message }} *</span>
-                <textarea name="message" rows="5" [(ngModel)]="form.message" required></textarea>
+                <textarea name="message" rows="5" [(ngModel)]="form.message" required [class.invalid]="!!fieldErrors()['message']" [attr.aria-invalid]="!!fieldErrors()['message']"></textarea>
+                @if (fieldErrors()['message']; as e) { <small class="field-err" role="alert">{{ e }}</small> }
               </label>
 
               <label class="field">
@@ -168,9 +173,10 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
                 <small class="hint">{{ i18n.t().contact.attachmentsHint }}</small>
               </label>
 
-              <label class="consent">
-                <input type="checkbox" name="consent_gdpr" [(ngModel)]="form.consent_gdpr" required />
+              <label class="consent" [class.invalid]="!!fieldErrors()['consent_gdpr']">
+                <input type="checkbox" name="consent_gdpr" [(ngModel)]="form.consent_gdpr" required [attr.aria-invalid]="!!fieldErrors()['consent_gdpr']" />
                 <span>{{ i18n.t().contact.consent }} (<a [routerLink]="i18n.link('legal')">{{ i18n.t().footer.legalLink }}</a>)</span>
+                @if (fieldErrors()['consent_gdpr']; as e) { <small class="field-err" role="alert">{{ e }}</small> }
               </label>
 
               @if (errorMsg()) {
@@ -213,6 +219,9 @@ import { Artwork, pickI18n, primarySrc } from '../core/models';
     .consent input { margin-top: 0.25rem; }
     .consent a { text-decoration: underline; color: var(--ink); }
     .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+    .field input.invalid, .field select.invalid, .field textarea.invalid { border-color: #a3342a; box-shadow: 0 0 0 1px #a3342a; }
+    .field-err { font-weight: 500; color: #a3342a; font-size: 0.78rem; letter-spacing: 0; }
+    .consent.invalid { color: #a3342a; }
     .err-box { padding: 0.85rem 1rem; background: #f7e9e7; border: 1px solid #e0b7b1; color: #7e251b; font-size: 0.9rem; }
     .success-box { padding: 2.5rem; background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--sage); }
     .success-box h2 { font-size: 2.2rem; margin: 0.4rem 0 0.75rem; }
@@ -235,6 +244,7 @@ export class ContactPage implements OnInit {
   readonly submitting = signal(false);
   readonly submittedRef = signal<string | null>(null);
   readonly errorMsg = signal<string | null>(null);
+  readonly fieldErrors = signal<Record<string, string>>({});
   private files: File[] = [];
   private startedMs = Date.now();
 
@@ -301,20 +311,31 @@ export class ContactPage implements OnInit {
     this.startedMs = Date.now();
     this.form.message = '';
     this.form.consent_gdpr = false;
+    this.fieldErrors.set({});
+    this.errorMsg.set(null);
   }
 
   submit(): void {
     this.errorMsg.set(null);
-    if (!this.form.name.trim() || !this.form.email.trim() || !this.form.city.trim() || this.form.message.trim().length < 10) {
-      this.errorMsg.set(this.i18n.t().contact.errRequired);
-      return;
-    }
-    if (!['NL', 'FR', 'OTHER'].includes(this.form.country)) {
-      this.errorMsg.set(this.i18n.t().contact.errCountry);
-      return;
-    }
-    if (!this.form.consent_gdpr) {
-      this.errorMsg.set(this.i18n.t().contact.errConsent);
+    const t = this.i18n.t().contact;
+    const errors: Record<string, string> = {};
+    const name = this.form.name.trim();
+    const email = this.form.email.trim();
+    const city = this.form.city.trim();
+    const message = this.form.message.trim();
+    if (!name) errors['name'] = t.errName;
+    else if (name.length < 2 || name.length > 120) errors['name'] = t.errNameShort;
+    if (!email) errors['email'] = t.errEmail;
+    else if (!ContactPage.isValidEmail(email)) errors['email'] = t.errEmailFormat;
+    if (!['NL', 'FR', 'OTHER'].includes(this.form.country)) errors['country'] = t.errCountry;
+    if (!city) errors['city'] = t.errCity;
+    else if (city.length < 2 || city.length > 120) errors['city'] = t.errCityShort;
+    if (!message) errors['message'] = t.errMessage;
+    if (!this.form.consent_gdpr) errors['consent_gdpr'] = t.errConsent;
+    this.fieldErrors.set(errors);
+    const keys = Object.keys(errors);
+    if (keys.length > 0) {
+      this.errorMsg.set(keys.length === 1 ? errors[keys[0]] : t.errFixFields);
       return;
     }
 
@@ -327,10 +348,27 @@ export class ContactPage implements OnInit {
       },
       error: (err) => {
         this.submitting.set(false);
-        const msg = err?.error?.violations?.[0]?.message || err?.error?.message || this.i18n.t().contact.errGeneric;
+        const violations: { field?: string; message?: string }[] = err?.error?.violations ?? [];
+        if (violations.length > 0) {
+          const serverErrors: Record<string, string> = {};
+          for (const v of violations) {
+            const key = v.field ?? '';
+            if (key && v.message) serverErrors[key] = v.message;
+          }
+          this.fieldErrors.set(serverErrors);
+        }
+        const msg = violations[0]?.message || err?.error?.message || t.errGeneric;
         this.errorMsg.set(msg);
       },
     });
+  }
+
+  private static isValidEmail(value: string): boolean {
+    if (value.length > 254 || /\s/.test(value)) return false;
+    const at = value.indexOf('@');
+    if (at <= 0 || at !== value.lastIndexOf('@')) return false;
+    const domain = value.slice(at + 1);
+    return domain.includes('.') && !domain.startsWith('.') && !domain.endsWith('.');
   }
 
   private sendJson() {

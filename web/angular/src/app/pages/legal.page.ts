@@ -26,7 +26,6 @@ import { PublisherSettings } from '../core/models';
           <dl class="imprint">
             <div><dt>Entity</dt><dd>{{ pub()?.name || 'Interchouette' }}</dd></div>
             @if (pub()?.kvk) { <div><dt>{{ i18n.t().legal.kvkLabel }}</dt><dd class="tabular">{{ pub()?.kvk }}</dd></div> }
-            @if (pub()?.vatId) { <div><dt>{{ i18n.t().legal.vatLabel }}</dt><dd class="tabular">{{ pub()?.vatId }}</dd></div> }
             <div><dt>{{ i18n.t().legal.locationLabel }}</dt><dd>{{ pub()?.locality || 'Hilversum, Netherlands' }}</dd></div>
             <div><dt>{{ i18n.t().legal.serviceAreaLabel }}</dt><dd>{{ i18n.t().legal.serviceAreaValue }}</dd></div>
             <div><dt>{{ i18n.t().legal.websiteLabel }}</dt><dd><a [href]="pub()?.url || 'https://interchouette.net/'" target="_blank" rel="noopener">{{ pub()?.url || 'https://interchouette.net/' }}</a></dd></div>

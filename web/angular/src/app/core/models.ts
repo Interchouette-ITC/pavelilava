@@ -77,7 +77,6 @@ export interface PublisherSettings {
   url: string;
   locality: string;
   kvk?: string;
-  vatId?: string;
   serviceAreas?: string[];
 }
 

@@ -1307,7 +1307,6 @@ pub async fn seed_all(pool: &PgPool) -> Result<(), Box<dyn std::error::Error>> {
         "url": "https://interchouette.net/",
         "locality": "Hilversum, Netherlands",
         "kvk": "88373479",
-        "vatId": "NL004592435B52",
         "serviceAreas": ["NL", "FR"]
     });
     crate::upsert_site_setting(pool, "publisher", &publisher).await?;
