@@ -339,7 +339,7 @@ body.myfeed::after {
   }
 }
 
-/* Header image: outdoor construction site with panels, from the site media */
+/* Header image: painted box with two faces, from the site media */
 .myfeed-public-header::after,
 .myfeed-shell > header::after {
   content: "" !important;
@@ -349,7 +349,7 @@ body.myfeed::after {
   aspect-ratio: 1080 / 520;
   max-height: 420px;
   margin-top: 0.35rem;
-  background: url('/media/works/outdoor-site-panels-1080.webp') center 55% / cover no-repeat;
+  background: url('/media/works/box-two-faces-moustache-1080.webp') center 50% / cover no-repeat;
   border: 1px solid var(--rule);
 }
 
