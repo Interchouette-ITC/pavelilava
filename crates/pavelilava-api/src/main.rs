@@ -1,5 +1,7 @@
 //! Pavel Ilava artist site API server (Serenade AsyncHttpKernel over Actix-web).
 
+mod admin_manage;
+mod admin_uploads;
 mod http_routes;
 mod mailer;
 mod state;
@@ -103,6 +105,14 @@ async fn main() -> std::io::Result<()> {
             .route(
                 "/admin/inquiries/{inquiry_id}/attachments/{att_id}",
                 web::get().to(download_inquiry_attachment),
+            )
+            .route(
+                "/admin/artworks/{id}/image",
+                web::post().to(crate::admin_uploads::replace_artwork_image),
+            )
+            .route(
+                "/admin/slides",
+                web::post().to(crate::admin_uploads::create_slide),
             )
             .default_service(web::to(kernel_bridge))
     })
