@@ -249,7 +249,14 @@ async fn dispatch_route(
                 let mut filtered = HashMap::new();
                 for k in ["publisher", "artist_cities", "wall"] {
                     if let Some(v) = map.get(k) {
-                        filtered.insert(k.to_owned(), v.clone());
+                        let mut v = v.clone();
+                        // The publisher VAT number is never exposed publicly.
+                        if k == "publisher"
+                            && let Some(obj) = v.as_object_mut()
+                        {
+                            obj.remove("vatId");
+                        }
+                        filtered.insert(k.to_owned(), v);
                     }
                 }
                 filtered.insert(

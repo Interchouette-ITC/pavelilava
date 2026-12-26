@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal, HostListener } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, effect, inject, signal, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
@@ -73,7 +73,7 @@ import { Artwork, Collection, pickI18n, primarySrc, responsiveSrcSet } from '../
     </section>
 
     @if (lightboxWork(); as w) {
-      <div class="lb" role="dialog" aria-modal="true" (click)="closeLightbox()">
+      <div class="lb" role="dialog" aria-modal="true" (click)="closeLightbox()" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
         <div class="lb__inner" (click)="$event.stopPropagation()">
           <button type="button" class="lb__close" (click)="closeLightbox()" [attr.aria-label]="i18n.t().works.close">×</button>
           <div class="lb__stage" [class.zoomed]="zoomed()" (click)="zoomed.set(!zoomed())">
@@ -126,7 +126,7 @@ import { Artwork, Collection, pickI18n, primarySrc, responsiveSrcSet } from '../
     .film-frame { flex: 0 0 auto; width: clamp(280px, 38vw, 460px); margin: 0; scroll-snap-align: start; cursor: pointer; }
     .film-frame img { height: 62vh; max-height: 520px; width: 100%; object-fit: contain; background: var(--charcoal); padding: 1.25rem; }
 
-    .lb { position: fixed; inset: 0; z-index: 100; background: rgba(16, 15, 13, 0.96); color: var(--chalk); display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+    .lb { position: fixed; inset: 0; z-index: 100; background: rgba(16, 15, 13, 0.96); color: var(--chalk); display: flex; align-items: center; justify-content: center; padding: 1.5rem; overscroll-behavior: contain; touch-action: pan-y; }
     .lb__inner { position: relative; width: 100%; max-width: 1320px; height: 90vh; display: grid; grid-template-columns: 1fr 340px; gap: 2rem; align-items: center; }
     .lb__close { position: absolute; top: -0.25rem; right: 0; background: none; border: none; color: #fff; font-size: 2.2rem; cursor: pointer; line-height: 1; z-index: 5; }
     .lb__stage { height: 84vh; display: flex; align-items: center; justify-content: center; overflow: auto; cursor: zoom-in; }
@@ -151,7 +151,7 @@ import { Artwork, Collection, pickI18n, primarySrc, responsiveSrcSet } from '../
     }
   `],
 })
-export class WorksPage implements OnInit {
+export class WorksPage implements OnInit, OnDestroy {
   readonly i18n = inject(I18nService);
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
@@ -175,7 +175,76 @@ export class WorksPage implements OnInit {
     return idx === null ? null : (this.filtered()[idx] ?? null);
   });
 
+  private wheelAccum = 0;
+  private wheelLocked = false;
+  private wheelIdleTimer?: ReturnType<typeof setTimeout>;
+  private touchStartX = 0;
+  private touchStartY = 0;
+  private previousBodyOverflow: string | null = null;
+
+  /** Non-passive so the page behind the viewer never scrolls. */
+  private readonly onWheel = (ev: WheelEvent): void => {
+    if (this.lightboxIndex() === null) return;
+    ev.preventDefault();
+    let delta = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.deltaY;
+    if (ev.deltaMode === 1) delta *= 16;
+    else if (ev.deltaMode === 2) delta *= 400;
+    // A pause in the wheel stream marks the end of the previous gesture (including trackpad inertia).
+    if (this.wheelIdleTimer) clearTimeout(this.wheelIdleTimer);
+    this.wheelIdleTimer = setTimeout(() => {
+      this.wheelLocked = false;
+      this.wheelAccum = 0;
+    }, 160);
+    if (this.wheelLocked) return;
+    if (this.wheelAccum !== 0 && Math.sign(delta) !== Math.sign(this.wheelAccum)) this.wheelAccum = 0;
+    this.wheelAccum += delta;
+    if (Math.abs(this.wheelAccum) < 30) return;
+    const forward = this.wheelAccum > 0;
+    this.wheelAccum = 0;
+    this.wheelLocked = true;
+    if (forward) this.lbNext();
+    else this.lbPrev();
+  };
+
+  constructor() {
+    effect(() => {
+      const open = this.lightboxIndex() !== null;
+      if (typeof document === 'undefined') return;
+      if (open && this.previousBodyOverflow === null) {
+        this.previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+      } else if (!open && this.previousBodyOverflow !== null) {
+        document.body.style.overflow = this.previousBodyOverflow;
+        this.previousBodyOverflow = null;
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (typeof window !== 'undefined') window.removeEventListener('wheel', this.onWheel);
+    if (this.wheelIdleTimer) clearTimeout(this.wheelIdleTimer);
+    if (this.previousBodyOverflow !== null && typeof document !== 'undefined') {
+      document.body.style.overflow = this.previousBodyOverflow;
+      this.previousBodyOverflow = null;
+    }
+  }
+
+  onTouchStart(ev: TouchEvent): void {
+    this.touchStartX = ev.changedTouches[0]?.clientX ?? 0;
+    this.touchStartY = ev.changedTouches[0]?.clientY ?? 0;
+  }
+
+  onTouchEnd(ev: TouchEvent): void {
+    if (this.lightboxIndex() === null) return;
+    const dx = (ev.changedTouches[0]?.clientX ?? 0) - this.touchStartX;
+    const dy = (ev.changedTouches[0]?.clientY ?? 0) - this.touchStartY;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) this.lbNext();
+    else this.lbPrev();
+  }
+
   ngOnInit(): void {
+    if (typeof window !== 'undefined') window.addEventListener('wheel', this.onWheel, { passive: false });
     this.api.getCollections().subscribe({ next: (c) => this.collections.set(c) });
     this.api.getArtworks().subscribe({
       next: (list) => {
