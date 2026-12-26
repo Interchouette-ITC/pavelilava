@@ -184,5 +184,227 @@
     "height": 960,
     "maxWidth": 480,
     "orientation": "portrait"
+  },
+  "standing-figure-pale-ground": {
+    "width": 900,
+    "height": 1600,
+    "maxWidth": 900,
+    "orientation": "portrait"
+  },
+  "portrait-headband-board": {
+    "width": 720,
+    "height": 1280,
+    "maxWidth": 720,
+    "orientation": "portrait"
+  },
+  "face-blue-arch-panel": {
+    "width": 716,
+    "height": 403,
+    "maxWidth": 716,
+    "orientation": "landscape"
+  },
+  "portrait-teal-ground": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "blue-figure-wood-frame": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "portrait-yellow-brushstrokes": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "portrait-pale-ochre": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "figure-red-robe-planks": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "box-two-faces-moustache": {
+    "width": 716,
+    "height": 403,
+    "maxWidth": 716,
+    "orientation": "landscape"
+  },
+  "wall-elevation-drawing": {
+    "width": 720,
+    "height": 720,
+    "maxWidth": 720,
+    "orientation": "landscape"
+  },
+  "portrait-turned-gaze": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "portrait-ochre-front": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "portrait-pale-red-brows": {
+    "width": 720,
+    "height": 960,
+    "maxWidth": 720,
+    "orientation": "portrait"
+  },
+  "studio-portrait-laptop": {
+    "width": 716,
+    "height": 403,
+    "maxWidth": 716,
+    "orientation": "landscape"
+  },
+  "portrait-dark-blue": {
+    "width": 720,
+    "height": 1280,
+    "maxWidth": 720,
+    "orientation": "portrait"
+  },
+  "portrait-curly-hair-osb": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "portrait-lowered-gaze-osb": {
+    "width": 720,
+    "height": 1280,
+    "maxWidth": 720,
+    "orientation": "portrait"
+  },
+  "seated-figure-panel": {
+    "width": 540,
+    "height": 720,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "hands-and-shoe-detail": {
+    "width": 540,
+    "height": 720,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "studio-table-blue-portrait": {
+    "width": 720,
+    "height": 540,
+    "maxWidth": 720,
+    "orientation": "landscape"
+  },
+  "two-faces-blue-arch": {
+    "width": 959,
+    "height": 960,
+    "maxWidth": 959,
+    "orientation": "portrait"
+  },
+  "face-mural-wall": {
+    "width": 1080,
+    "height": 1920,
+    "maxWidth": 1080,
+    "orientation": "portrait"
+  },
+  "painted-head-held-front": {
+    "width": 1872,
+    "height": 3328,
+    "maxWidth": 1872,
+    "orientation": "portrait"
+  },
+  "painted-head-held-side": {
+    "width": 1872,
+    "height": 3328,
+    "maxWidth": 1872,
+    "orientation": "portrait"
+  },
+  "workshop-bench-lumber": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "table-top-mallet": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "table-underside-stretcher": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "table-trestle-legs": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "table-window-side": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "table-leg-joint-detail": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "stacked-boards-joint": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "garden-table-chair": {
+    "width": 1200,
+    "height": 1600,
+    "maxWidth": 1200,
+    "orientation": "portrait"
+  },
+  "bench-frame-workshop": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "garden-table-pale": {
+    "width": 960,
+    "height": 611,
+    "maxWidth": 960,
+    "orientation": "landscape"
+  },
+  "timber-joint-knots-detail": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "easel-garden": {
+    "width": 540,
+    "height": 960,
+    "maxWidth": 540,
+    "orientation": "portrait"
+  },
+  "outdoor-site-panels": {
+    "width": 3328,
+    "height": 1872,
+    "maxWidth": 1920,
+    "orientation": "landscape"
   }
 }
