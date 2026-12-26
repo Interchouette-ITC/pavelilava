@@ -18,6 +18,8 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
+      args:
+        ADMIN_BASE_PATH: ${ADMIN_BASE_PATH:-admin-dev}
     restart: unless-stopped
     depends_on:
       db:

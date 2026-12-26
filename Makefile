@@ -10,7 +10,7 @@ build-web:
 	cd web/angular && npm run build
 
 build-admin:
-	cd admin/angular && npm run build -- --base-href /st7d1o-mgr/
+	cd admin/angular && npm run build -- --base-href "/$${ADMIN_BASE_PATH:-admin-dev}/"
 
 test-api:
 	cargo fmt --check && cargo test --workspace
