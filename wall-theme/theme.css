@@ -339,7 +339,7 @@ body.myfeed::after {
   }
 }
 
-/* Header image: studio corner with a canvas, from the site media */
+/* Header image: outdoor construction site with panels, from the site media */
 .myfeed-public-header::after,
 .myfeed-shell > header::after {
   content: "" !important;
@@ -349,7 +349,7 @@ body.myfeed::after {
   aspect-ratio: 1080 / 520;
   max-height: 420px;
   margin-top: 0.35rem;
-  background: url('/media/works/studio-corner-canvas-1080.webp') center 45% / cover no-repeat;
+  background: url('/media/works/outdoor-site-panels-1080.webp') center 55% / cover no-repeat;
   border: 1px solid var(--rule);
 }
 
@@ -358,4 +358,22 @@ body.myfeed::after {
   .myfeed-shell > header::after {
     aspect-ratio: 4 / 3;
   }
+}
+
+/* Post media: MyFeed gives .feed-image a fixed height (min(28rem, 65vw)) and
+   stretches the image to it. The theme lets the image keep its own aspect
+   ratio, so a landscape photo became taller than that fixed frame and spilled
+   over the comments below. Let the frame grow with the image instead. */
+.feed-image {
+  height: auto !important;
+  overflow: hidden;
+}
+.feed-image a {
+  height: auto !important;
+}
+.feed-image img {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
 }
