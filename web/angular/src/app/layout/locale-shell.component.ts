@@ -76,7 +76,7 @@ import { LOCALES, Locale } from '../core/models';
       </div>
       <div class="ftr__bottom">
         <div class="container ftr__bottom-inner">
-          <span>{{ i18n.t().footer.copyright }} <a href="https://interchouette.net/" target="_blank" rel="noopener" class="ftr__itc-link">Interchouette</a></span>
+          <span>{{ copyright() }} <a href="https://interchouette.net/" target="_blank" rel="noopener" class="ftr__itc-link">Interchouette</a></span>
           <a [routerLink]="i18n.link('legal')" class="ftr__itc">{{ i18n.t().footer.handledBy }}</a>
         </div>
       </div>
@@ -140,6 +140,11 @@ import { LOCALES, Locale } from '../core/models';
   `],
 })
 export class LocaleShellComponent implements OnInit {
+  /** Footer copyright with the current year, so it never goes stale. */
+  copyright(): string {
+    return this.i18n.t().footer.copyright.replace(/\b20\d{2}\b/, String(new Date().getFullYear()));
+  }
+
   readonly i18n = inject(I18nService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
