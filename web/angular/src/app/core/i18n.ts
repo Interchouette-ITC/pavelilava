@@ -24,6 +24,8 @@ export interface SiteDict {
     eyebrow: string; title: string; lead: string;
     all: string; available: string; onRequest: string; sold: string;
     priceOnRequest: string; enquire: string; empty: string;
+    sortLabel: string;
+    sort: { default: string; yearDesc: string; yearAsc: string; title: string; collection: string; availability: string; priceAsc: string; priceDesc: string };
     noteTitle: string; noteBody: string;
   };
   commissions: {
@@ -123,6 +125,8 @@ export const DICT: Record<Locale, SiteDict> = {
       lead: 'Original studio canvases, wood panels, sculptural painted boxes, and works on paper. Pricing is provided on request.',
       all: 'All', available: 'Available', onRequest: 'On request', sold: 'Sold',
       priceOnRequest: 'Price on request', enquire: 'Enquire about this piece',
+      sortLabel: 'Sort by',
+      sort: { default: 'Catalogue order', yearDesc: 'Newest first', yearAsc: 'Oldest first', title: 'Title (A–Z)', collection: 'Collection', availability: 'Availability', priceAsc: 'Price: low to high', priceDesc: 'Price: high to low' },
       empty: 'No works match this availability filter right now.',
       noteTitle: 'Direct acquisition via Interchouette',
       noteBody: 'All acquisitions are handled without online payment checkout. Select a piece to open the pre-filled enquiry form; Interchouette responds with availability, framing, shipping, and quotation details for the Netherlands and France.',
@@ -302,6 +306,8 @@ export const DICT: Record<Locale, SiteDict> = {
       lead: 'Toiles d’atelier, panneaux de bois, boîtes narratives peintes et œuvres sur papier. Prix communiqué sur demande.',
       all: 'Toutes', available: 'Disponible', onRequest: 'Sur demande', sold: 'Vendue',
       priceOnRequest: 'Prix sur demande', enquire: 'Se renseigner sur cette œuvre',
+      sortLabel: 'Trier par',
+      sort: { default: 'Ordre du catalogue', yearDesc: 'Plus récentes d’abord', yearAsc: 'Plus anciennes d’abord', title: 'Titre (A–Z)', collection: 'Collection', availability: 'Disponibilité', priceAsc: 'Prix croissant', priceDesc: 'Prix décroissant' },
       empty: 'Aucune œuvre ne correspond à ce filtre pour le moment.',
       noteTitle: 'Acquisition directe via Interchouette',
       noteBody: 'Aucune vente directe en ligne pour cette version. Cliquez sur une pièce pour ouvrir le formulaire pré-rempli ; Interchouette vous répond avec les modalités de disponibilité, transport et devis pour les Pays-Bas et la France.',
@@ -481,6 +487,8 @@ export const DICT: Record<Locale, SiteDict> = {
       lead: 'Originele doeken, houtpanelen, sculpturale beschilderde kisten en werken op papier. Prijs op aanvraag.',
       all: 'Alle', available: 'Beschikbaar', onRequest: 'Op aanvraag', sold: 'Verkocht',
       priceOnRequest: 'Prijs op aanvraag', enquire: 'Informeer naar dit werk',
+      sortLabel: 'Sorteren op',
+      sort: { default: 'Catalogusvolgorde', yearDesc: 'Nieuwste eerst', yearAsc: 'Oudste eerst', title: 'Titel (A–Z)', collection: 'Collectie', availability: 'Beschikbaarheid', priceAsc: 'Prijs: laag naar hoog', priceDesc: 'Prijs: hoog naar laag' },
       empty: 'Geen werken gevonden voor dit filter.',
       noteTitle: 'Directe aankoop via Interchouette',
       noteBody: 'Geen online kassa in deze versie. Kies een werk om het vooraf ingevulde formulier te openen; Interchouette reageert met beschikbaarheid, verzending en offerte voor Nederland en Frankrijk.',
@@ -660,6 +668,8 @@ export const DICT: Record<Locale, SiteDict> = {
       lead: 'Авторские холсты, панели на дереве, расписные короба и работы на бумаге. Стоимость — по запросу.',
       all: 'Все', available: 'В наличии', onRequest: 'По запросу', sold: 'Продано',
       priceOnRequest: 'Цена по запросу', enquire: 'Запросить эту работу',
+      sortLabel: 'Сортировать по',
+      sort: { default: 'Порядок каталога', yearDesc: 'Сначала новые', yearAsc: 'Сначала старые', title: 'Название (А–Я)', collection: 'Коллекция', availability: 'Наличие', priceAsc: 'Цена: по возрастанию', priceDesc: 'Цена: по убыванию' },
       empty: 'По выбранному фильтру пока нет работ.',
       noteTitle: 'Приобретение через Interchouette',
       noteBody: 'В этой версии онлайн-оплата не предусмотрена. Выберите работу, чтобы открыть форму с подставленным номером; Interchouette ответит по наличию, доставке и стоимости для Нидерландов и Франции.',
