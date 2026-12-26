@@ -63,4 +63,4 @@ jobs:
         with:
           node-version: 24
       - working-directory: admin/angular
-        run: npm ci && npm run build -- --base-href /REDACTED/
+        run: npm ci && npm run build -- --base-href /admin-ci-check/
