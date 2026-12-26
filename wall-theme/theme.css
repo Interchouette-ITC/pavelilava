@@ -394,3 +394,36 @@ a[href$="/locale/nl"]::after {
 a[href$="/locale/ru"]::after {
   content: "RU";
 }
+
+/* Single post page: "Feed" back link, styled like the header nav links */
+main.myfeed-shell > nav.mb-3 > a[href$="/wall/"],
+main.myfeed-shell > nav.mb-3 > a[href$="/wall"] {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  text-decoration: none !important;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease;
+}
+main.myfeed-shell > nav.mb-3 > a[href$="/wall/"]::before,
+main.myfeed-shell > nav.mb-3 > a[href$="/wall"]::before {
+  content: "\2190";
+  display: inline-block;
+  margin-right: 0.45rem;
+  letter-spacing: 0;
+  transition: transform 0.2s ease;
+}
+main.myfeed-shell > nav.mb-3 > a[href$="/wall/"]:hover,
+main.myfeed-shell > nav.mb-3 > a[href$="/wall"]:hover,
+main.myfeed-shell > nav.mb-3 > a[href$="/wall/"]:focus-visible,
+main.myfeed-shell > nav.mb-3 > a[href$="/wall"]:focus-visible {
+  color: var(--terracotta) !important;
+}
+main.myfeed-shell > nav.mb-3 > a[href$="/wall/"]:hover::before,
+main.myfeed-shell > nav.mb-3 > a[href$="/wall"]:hover::before {
+  transform: translateX(-2px);
+}
